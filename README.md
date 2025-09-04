@@ -1,6 +1,6 @@
 # 🔗 makesite
 
-[![Go Report Card](https://goreportcard.com/badge/github.com/istjustriley/makesite)](https://goreportcard.com/report/github.com/itsjustriley/makesite)
+[![Go Report Card](https://goreportcard.com/badge/github.com/itsjustriley/makesite)](https://goreportcard.com/report/github.com/itsjustriley/makesite)
 
 _Create your own custom Static Site Generator (like [Jekyll](https://jekyllrb.com/) or [Hugo](https://gohugo.io/)) by cloning and completing this project!_
 

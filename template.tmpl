@@ -2,9 +2,516 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Untitled Custom SSG</title>
+  <title>{{ .Character.Name }}</title>
+  <style>
+    :root {
+      --primary-color: {{ if .Character.ColorPalette.Primary }}{{ .Character.ColorPalette.Primary }}{{ else }}#8B4513{{ end }};
+      --secondary-color: {{ if .Character.ColorPalette.Secondary }}{{ .Character.ColorPalette.Secondary }}{{ else }}#D2691E{{ end }};
+      --accent-color: {{ if .Character.ColorPalette.Accent }}{{ .Character.ColorPalette.Accent }}{{ else }}#CD853F{{ end }};
+      --text-color: {{ if .Character.ColorPalette.Text }}{{ .Character.ColorPalette.Text }}{{ else }}#333{{ end }};
+    }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: var(--text-color);
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, #f8f9fa 0%, #ffffff 100%);
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .container::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .header {
+      text-align: center;
+      padding: 30px 0;
+      margin-bottom: 40px;
+      position: relative;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      height: 4px;
+      background: linear-gradient(90deg, transparent 0%, var(--primary-color) 20%, var(--secondary-color) 50%, var(--accent-color) 80%, transparent 100%);
+      border-radius: 2px;
+    }
+    .character-name {
+      font-size: 3em;
+      color: var(--primary-color);
+      margin: 0;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+      font-weight: bold;
+      letter-spacing: 2px;
+      position: relative;
+    }
+    .character-name::before {
+      content: '✦';
+      position: absolute;
+      left: -40px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent-color);
+      font-size: 0.6em;
+    }
+    .character-name::after {
+      content: '✦';
+      position: absolute;
+      right: -40px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent-color);
+      font-size: 0.6em;
+    }
+    .character-info {
+      font-size: 1.2em;
+      color: #666;
+      margin: 10px 0;
+    }
+    .character-image {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .character-portrait {
+      max-width: 200px;
+      max-height: 200px;
+      border-radius: 50%;
+      border: 4px solid var(--primary-color);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2), 0 0 0 2px var(--secondary-color);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 25px;
+      margin: 40px 0;
+      justify-items: center;
+    }
+    .stat-card {
+      background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+      padding: 20px;
+      border-radius: 20px;
+      border: 2px solid var(--primary-color);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+    }
+    .stat-title {
+      font-weight: bold;
+      color: var(--primary-color);
+      margin-bottom: 15px;
+      font-size: 1.1em;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .ability-scores {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin: 30px 0;
+      justify-items: center;
+    }
+    .ability-score {
+      text-align: center;
+      background: linear-gradient(135deg, #e9ecef 0%, #f8f9fa 100%);
+      padding: 8px;
+      border-radius: 50%;
+      border: 2px solid var(--primary-color);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      position: relative;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .ability-score::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+      z-index: -1;
+    }
+    .ability-name {
+      font-weight: bold;
+      color: var(--primary-color);
+      text-transform: uppercase;
+      font-size: 0.6em;
+      letter-spacing: 0.3px;
+      margin-bottom: 1px;
+      line-height: 1;
+    }
+    .ability-value {
+      font-size: 1.1em;
+      font-weight: bold;
+      margin: 0;
+      line-height: 1;
+    }
+    .spells-section, .features-section, .equipment-section, .backstory-section {
+      margin: 40px 0;
+    }
+    .section-title {
+      font-size: 1.8em;
+      color: var(--primary-color);
+      padding: 15px 25px;
+      margin-bottom: 25px;
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: white;
+      border-radius: 25px;
+      text-align: center;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .section-title::before {
+      content: '✦';
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent-color);
+      font-size: 0.8em;
+    }
+    .section-title::after {
+      content: '✦';
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent-color);
+      font-size: 0.8em;
+    }
+    .spell, .feature {
+      background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 20px;
+      border: 2px solid var(--primary-color);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .spell::before, .feature::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+    }
+    .spell-name, .feature-name {
+      font-weight: bold;
+      color: var(--primary-color);
+      margin-bottom: 10px;
+      font-size: 1.1em;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .spell-level {
+      font-style: italic;
+      color: #666;
+      font-size: 0.9em;
+    }
+    .equipment-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+    }
+    .equipment-item {
+      background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px solid var(--primary-color);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      position: relative;
+    }
+    .equipment-item::before {
+      content: '•';
+      position: absolute;
+      left: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent-color);
+      font-size: 1.5em;
+    }
+    .backstory {
+      background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+      padding: 25px;
+      border-radius: 20px;
+      border: 2px solid var(--primary-color);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      font-style: italic;
+      line-height: 1.8;
+      position: relative;
+      overflow: hidden;
+    }
+    .backstory::before {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      font-size: 4em;
+      color: var(--accent-color);
+      opacity: 0.3;
+      font-family: serif;
+    }
+    .backstory::after {
+      content: '"';
+      position: absolute;
+      bottom: -20px;
+      right: 20px;
+      font-size: 4em;
+      color: var(--accent-color);
+      opacity: 0.3;
+      font-family: serif;
+    }
+    .proficiencies {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+    }
+    .proficiency-category {
+      background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+      padding: 20px;
+      border-radius: 20px;
+      border: 2px solid var(--primary-color);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .proficiency-category::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+    }
+    .proficiency-title {
+      font-weight: bold;
+      color: var(--primary-color);
+      margin-bottom: 15px;
+      font-size: 1.1em;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .proficiency-list {
+      list-style: none;
+      padding: 0;
+    }
+    .proficiency-list li {
+      padding: 2px 0;
+    }
+    .notes {
+      background: #fff3cd;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 4px solid #ffc107;
+      margin-top: 20px;
+    }
+    .notes-title {
+      font-weight: bold;
+      color: #856404;
+      margin-bottom: 10px;
+    }
+  </style>
 </head>
 <body>
-  {{ .Content }}
+  <div class="container">
+    <div class="header">
+      {{ if .Character.Image }}
+      <div class="character-image">
+        <img src="{{ .Character.Image }}" alt="{{ .Character.Name }}" class="character-portrait">
+      </div>
+      {{ end }}
+      <h1 class="character-name">{{ .Character.Name }}</h1>
+      <div class="character-info">
+        Level {{ .Character.Level }} {{ .Character.Race }} {{ .Character.Class }} | {{ .Character.Background }}
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-title">HP</div>
+        <div style="font-size: 1.5em; font-weight: bold;">{{ .Character.HitPoints }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">AC</div>
+        <div style="font-size: 1.5em; font-weight: bold;">{{ .Character.ArmorClass }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">PB</div>
+        <div style="font-size: 1.5em; font-weight: bold;">+{{ .Character.ProficiencyBonus }}</div>
+      </div>
+    </div>
+
+    <div class="ability-scores">
+      <div class="ability-score">
+        <div class="ability-name">Strength</div>
+        <div class="ability-value">{{ .Character.Stats.Strength }}</div>
+      </div>
+      <div class="ability-score">
+        <div class="ability-name">Dexterity</div>
+        <div class="ability-value">{{ .Character.Stats.Dexterity }}</div>
+      </div>
+      <div class="ability-score">
+        <div class="ability-name">Constitution</div>
+        <div class="ability-value">{{ .Character.Stats.Constitution }}</div>
+      </div>
+      <div class="ability-score">
+        <div class="ability-name">Intelligence</div>
+        <div class="ability-value">{{ .Character.Stats.Intelligence }}</div>
+      </div>
+      <div class="ability-score">
+        <div class="ability-name">Wisdom</div>
+        <div class="ability-value">{{ .Character.Stats.Wisdom }}</div>
+      </div>
+      <div class="ability-score">
+        <div class="ability-name">Charisma</div>
+        <div class="ability-value">{{ .Character.Stats.Charisma }}</div>
+      </div>
+    </div>
+
+    <div class="proficiencies">
+      <div class="proficiency-category">
+        <div class="proficiency-title">Skills</div>
+        <ul class="proficiency-list">
+          {{ range .Character.Proficiencies.Skills }}
+          <li>{{ . }}</li>
+          {{ end }}
+        </ul>
+      </div>
+      <div class="proficiency-category">
+        <div class="proficiency-title">Saving Throws</div>
+        <ul class="proficiency-list">
+          {{ range .Character.Proficiencies.SavingThrows }}
+          <li>{{ . }}</li>
+          {{ end }}
+        </ul>
+      </div>
+      <div class="proficiency-category">
+        <div class="proficiency-title">Armor</div>
+        <ul class="proficiency-list">
+          {{ range .Character.Proficiencies.Armor }}
+          <li>{{ . }}</li>
+          {{ end }}
+        </ul>
+      </div>
+      <div class="proficiency-category">
+        <div class="proficiency-title">Weapons</div>
+        <ul class="proficiency-list">
+          {{ range .Character.Proficiencies.Weapons }}
+          <li>{{ . }}</li>
+          {{ end }}
+        </ul>
+      </div>
+      <div class="proficiency-category">
+        <div class="proficiency-title">Tools</div>
+        <ul class="proficiency-list">
+          {{ range .Character.Proficiencies.Tools }}
+          <li>{{ . }}</li>
+          {{ end }}
+        </ul>
+      </div>
+    </div>
+
+    {{ if .Character.Spells }}
+    <div class="spells-section">
+      <h2 class="section-title">Spells</h2>
+      {{ range .Character.Spells }}
+      <div class="spell">
+        <div class="spell-name">{{ .Name }}</div>
+        <div class="spell-level">Level {{ .Level }} {{ .Type }}</div>
+        <div>{{ .Description }}</div>
+      </div>
+      {{ end }}
+    </div>
+    {{ end }}
+
+    {{ if .Character.ClassFeatures }}
+    <div class="features-section">
+      <h2 class="section-title">Class Features</h2>
+      {{ range .Character.ClassFeatures }}
+      <div class="feature">
+        <div class="feature-name">{{ .Name }}</div>
+        <div>{{ .Description }}</div>
+      </div>
+      {{ end }}
+    </div>
+    {{ end }}
+
+    {{ if .Character.RacialTraits }}
+    <div class="features-section">
+      <h2 class="section-title">Racial Traits</h2>
+      {{ range .Character.RacialTraits }}
+      <div class="feature">
+        <div class="feature-name">{{ .Name }}</div>
+        <div>{{ .Description }}</div>
+      </div>
+      {{ end }}
+    </div>
+    {{ end }}
+
+    {{ if .Character.Equipment }}
+    <div class="equipment-section">
+      <h2 class="section-title">Equipment</h2>
+      <div class="equipment-list">
+        {{ range .Character.Equipment }}
+        <div class="equipment-item">{{ . }}</div>
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+
+    {{ if .Character.Backstory }}
+    <div class="backstory-section">
+      <h2 class="section-title">Backstory</h2>
+      <div class="backstory">{{ .BackstoryHTML }}</div>
+    </div>
+    {{ end }}
+
+    {{ if .Character.Notes }}
+    <div class="notes">
+      <div class="notes-title">Notes</div>
+      <div>{{ .Character.Notes }}</div>
+    </div>
+    {{ end }}
+  </div>
 </body>
 </html>

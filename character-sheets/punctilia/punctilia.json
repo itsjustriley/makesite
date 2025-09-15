@@ -1,0 +1,92 @@
+{
+  "name": "Punctilia",
+  "image": "punctilia.jpeg",
+  "colorPalette": {
+    "primary": "#000000",
+    "secondary": "#8b1918",
+    "accent": "#39363d", 
+    "text": "#41403c"
+  },
+  "level": 5,
+  "class": "Warlock",
+  "race": "Tiefling",
+  "background": "Courtier",
+  "stats": {
+    "strength": 8,
+    "dexterity": 14,
+    "constitution": 12,
+    "intelligence": 13,
+    "wisdom": 11,
+    "charisma": 16
+  },
+  "hitPoints": 32,
+  "armorClass": 13,
+  "proficiencyBonus": 3,
+  "proficiencies": {
+    "skills": ["Arcana", "Deception", "History", "Insight", "Persuasion"],
+    "savingThrows": ["Wisdom", "Charisma"],
+    "armor": ["Light armor"],
+    "weapons": ["Simple weapons"],
+    "tools": ["One type of artisan's tools", "One musical instrument"]
+  },
+  "spells": [
+    {
+      "name": "Eldritch Blast",
+      "level": 0,
+      "type": "Cantrip",
+      "description": "A beam of crackling energy streaks toward a creature within range."
+    },
+    {
+      "name": "Hex",
+      "level": 1,
+      "type": "Enchantment",
+      "description": "You place a curse on a creature you can see within range."
+    },
+    {
+      "name": "Misty Step",
+      "level": 2,
+      "type": "Conjuration",
+      "description": "Briefly surrounded by silvery mist, you teleport up to 30 feet to an unoccupied space that you can see."
+    },
+    {
+      "name": "Counterspell",
+      "level": 3,
+      "type": "Abjuration",
+      "description": "You attempt to interrupt a creature in the process of casting a spell."
+    }
+  ],
+  "classFeatures": [
+    {
+      "name": "Ghostly Gaze",
+      "description": "Once per short rest, as an action, you gain the ability to see through solid objects (with darkvision) to a range of 30 ft for 1 minute."
+    },
+    {
+      "name": "Entropic Ward",
+      "description": "As a reaction when you are hit by an attack roll, you can impose disadvantage on the attack roll."
+    }
+  ],
+  "racialTraits": [
+    {
+      "name": "Darkvision",
+      "description": "You can see in darkness (shades of gray) up to 60 ft."
+    },
+    {
+      "name": "Hellish Resistance",
+      "description": "You have resistance to fire damage."
+    },
+    {
+      "name": "Infernal Legacy",
+      "description": "You know the thaumaturgy cantrip. At 3rd level, you can cast the hellish rebuke spell as a 2nd-level spell once with this trait and regain the ability to do so when you finish a long rest."
+    }
+  ],
+  "equipment": [
+    "Leather armor",
+    "Light crossbow",
+    "Arcane focus (crystal)",
+    "Dungeoneer's pack",
+    "Fine clothes",
+    "Pouch containing 5 gp"
+  ],
+  "backstory": "**Once upon a time**, Punctilia was born to human parents, who were very surprised when she grew __horns and a tail__.",
+  "notes": "A tiefling warlock with courtly connections, skilled in manipulation and arcane arts."
+}

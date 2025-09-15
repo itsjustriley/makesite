@@ -1,0 +1,100 @@
+{
+  "name": "Daisy",
+  "image": "daisy.png",
+  "colorPalette": {
+    "primary": "#BD94EE",
+    "secondary": "#F8CBB8",
+    "accent": "#CF979A",
+    "text": "#181000"
+  },
+  "level": 5,
+  "class": "Divination Wizard",
+  "race": "Halfling",
+  "background": "Hermit",
+  "stats": {
+    "strength": 8,
+    "dexterity": 15,
+    "constitution": 12,
+    "intelligence": 16,
+    "wisdom": 14,
+    "charisma": 10
+  },
+  "hitPoints": 26,
+  "armorClass": 12,
+  "proficiencyBonus": 3,
+  "proficiencies": {
+    "skills": ["Arcana", "History", "Insight", "Medicine", "Religion"],
+    "savingThrows": ["Intelligence", "Wisdom"],
+    "weapons": ["Daggers", "Darts", "Slings", "Quarterstaffs", "Light crossbows"],
+    "tools": ["Herbalism kit"]
+  },
+  "spells": [
+    {
+      "name": "Fire Bolt",
+      "level": 0,
+      "type": "Cantrip",
+      "description": "You hurl a mote of fire at a creature or object within range."
+    },
+    {
+      "name": "Mage Hand",
+      "level": 0,
+      "type": "Cantrip",
+      "description": "A spectral, floating hand appears at a point you choose within range."
+    },
+    {
+      "name": "Magic Missile",
+      "level": 1,
+      "type": "Evocation",
+      "description": "You create three glowing darts of magical force."
+    },
+    {
+      "name": "Detect Magic",
+      "level": 1,
+      "type": "Divination",
+      "description": "For the duration, you sense the presence of magic within 30 feet of you."
+    },
+    {
+      "name": "Fireball",
+      "level": 3,
+      "type": "Evocation",
+      "description": "A bright streak flashes from your pointing finger to a point you choose within range and then blossoms with a low roar into an explosion of flame."
+    }
+  ],
+  "classFeatures": [
+    {
+      "name": "Arcane Recovery",
+      "description": "Once per day when you finish a short rest, you can choose expended spell slots to recover - up to a combined level of 3, and none of the slots can be 6th level or higher."
+    },
+    {
+      "name": "Portent",
+      "description": "You can roll a d20 and record the number rolled. You can replace any attack roll, saving throw, or ability check made by you or a creature that you can see with one of these foretelling rolls."
+    }
+  ],
+  "racialTraits": [
+    {
+      "name": "Darkvision",
+      "description": "You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light."
+    },
+    {
+      "name": "Fey Ancestry",
+      "description": "You have advantage on saving throws against being charmed, and magic can't put you to sleep."
+    },
+    {
+      "name": "Trance",
+      "description": "You don't need to sleep. Instead, you meditate deeply, remaining semiconscious, for 4 hours a day."
+    }
+  ],
+  "equipment": [
+    "Quarterstaff",
+    "Component pouch",
+    "Scholar's pack",
+    "Spellbook",
+    "Scroll case stuffed with notes",
+    "Winter blanket",
+    "Common clothes",
+    "Herbalism kit",
+    "Belt pouch containing 5 gp"
+  ],
+  "backstory": "## The Appleruns \n\n Daisy was adopted by the **Applerun** family. The Appleruns were kind, and caring to her, though she realized quickly she was adopted when she stopped getting taller and her siblings -- elves -- did not. \n\n## Redmane College \n\n Daisy spent many years determined to gain admission to Redmane College and make a name for herself as a wizard.",
+  "notes": "A contemplative wizard who spent years in isolation studying the arcane arts."
+}

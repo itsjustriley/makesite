@@ -1,0 +1,94 @@
+{
+  "name": "Tessaline",
+  "image": "tess.jpeg",
+  "colorPalette": {
+    "primary": "#bba190",
+    "secondary": "#000000",
+    "accent": "#2c6d88", 
+    "text": "#2c3e50"
+  },
+  "level": 5,
+  "class": "Sorcerer",
+  "race": "Half-Elf",
+  "background": "Sage",
+  "stats": {
+    "strength": 10,
+    "dexterity": 14,
+    "constitution": 13,
+    "intelligence": 12,
+    "wisdom": 11,
+    "charisma": 16
+  },
+  "hitPoints": 30,
+  "armorClass": 12,
+  "proficiencyBonus": 3,
+  "proficiencies": {
+    "skills": ["Deception", "Insight", "Persuasion"],
+    "savingThrows": ["Constitution", "Charisma"],
+    "weapons": ["Daggers", "Darts", "Slings", "Quarterstaffs", "Light crossbows"],
+    "tools": ["One type of gaming set"]
+  },
+  "spells": [
+    {
+      "name": "Eldritch Blast",
+      "level": 0,
+      "type": "Cantrip",
+      "description": "A beam of crackling energy streaks toward a creature within range."
+    },
+    {
+      "name": "Prestidigitation",
+      "level": 0,
+      "type": "Cantrip",
+      "description": "This spell is a minor magical trick that novice spellcasters use for practice."
+    },
+    {
+      "name": "Charm Person",
+      "level": 1,
+      "type": "Enchantment",
+      "description": "You attempt to charm a humanoid you can see within range."
+    },
+    {
+      "name": "Misty Step",
+      "level": 2,
+      "type": "Conjuration",
+      "description": "Briefly surrounded by silvery mist, you teleport up to 30 feet to an unoccupied space that you can see."
+    }
+  ],
+  "classFeatures": [
+    {
+      "name": "Sorcery Points",
+      "description": "You have 5 sorcery points that you regain when you finish a long rest."
+    },
+    {
+      "name": "Convert Sorcery Points",
+      "description": "You can use your sorcery points to gain additional spell slots or sacrifice spell slots to gain additional sorcery points as a bonus action."
+    }
+  ],
+  "racialTraits": [
+    {
+      "name": "Darkvision",
+      "description": "You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light."
+    },
+    {
+      "name": "Fey Ancestry",
+      "description": "You have advantage on saving throws against being charmed, and magic can't put you to sleep."
+    },
+    {
+      "name": "Skill Versatility",
+      "description": "You gain proficiency in two skills of your choice."
+    }
+  ],
+  "equipment": [
+    "Light crossbow",
+    "Component pouch",
+    "Diplomat's pack",
+    "Two daggers",
+    "Signet ring",
+    "Scroll of pedigree",
+    "Purse containing 25 gp",
+    "Fine clothes",
+    "Set of bone dice"
+  ],
+  "backstory": "Tess's parents are both professors, so when tess burns down her school's library by accident, she runs away.",
+  "notes": "Tess thinks she's a wizard..."
+}

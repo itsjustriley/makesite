@@ -1,0 +1,86 @@
+{
+  "name": "Nell",
+  "image": "nell.png",
+  "colorPalette": {
+    "primary": "#f39a00",
+    "secondary": "#43181f",
+    "accent": "#2cadaa", 
+    "text": "#43181f"
+  },
+  "level": 5,
+  "class": "Sorcerer",
+  "race": "Human",
+  "background": "Folk Hero",
+  "stats": {
+    "strength": 10,
+    "dexterity": 14,
+    "constitution": 13,
+    "intelligence": 12,
+    "wisdom": 11,
+    "charisma": 16
+  },
+  "hitPoints": 28,
+  "armorClass": 12,
+  "proficiencyBonus": 3,
+  "proficiencies": {
+    "skills": ["Arcana", "Insight"],
+    "savingThrows": ["Constitution", "Charisma"],
+    "weapons": ["Daggers", "Darts", "Slings", "Quarterstaffs", "Light crossbows"],
+    "tools": []
+  },
+  "spells": [
+    {
+      "name": "Fire Bolt",
+      "level": 0,
+      "type": "Cantrip",
+      "description": "You hurl a mote of fire at a creature or object within range."
+    },
+    {
+      "name": "Mage Hand",
+      "level": 0,
+      "type": "Cantrip",
+      "description": "A spectral, floating hand appears at a point you choose within range."
+    },
+    {
+      "name": "Magic Missile",
+      "level": 1,
+      "type": "Evocation",
+      "description": "You create three glowing darts of magical force."
+    },
+    {
+      "name": "Burning Hands",
+      "level": 1,
+      "type": "Evocation",
+      "description": "As you hold your hands with thumbs touching and fingers spread, a thin sheet of flames shoots forth from your outstretched fingertips."
+    }
+  ],
+  "classFeatures": [
+    {
+      "name": "Sorcery Points",
+      "description": "You have 5 sorcery points that you regain when you finish a long rest."
+    },
+    {
+      "name": "Convert Sorcery Points",
+      "description": "You can use your sorcery points to gain additional spell slots or sacrifice spell slots to gain additional sorcery points as a bonus action."
+    }
+  ],
+  "racialTraits": [
+    {
+      "name": "Extra Language",
+      "description": "You can speak, read, and write one extra language of your choice."
+    }
+  ],
+  "equipment": [
+    "Light crossbow",
+    "Component pouch",
+    "Scholar's pack",
+    "Two daggers",
+    "Ink and quill",
+    "Small knife",
+    "Letter from a dead colleague",
+    "Common clothes",
+    "Belt pouch containing 10 gp"
+  ],
+  "backstory": "Elves don't generally sleep, but Nell thought she'd give it a go. Ended up somewhere where she's allegedly a prophecied hero! Just... ignore her mentor setting up every encounter for her.",
+  "notes": "Nell wears a bell on her antler that her mentor gave her as an amulet of protection. It conveniently alerts to her location."
+}
